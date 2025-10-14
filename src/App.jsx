@@ -165,6 +165,30 @@ const GlobalStyles = () => (
     @media (max-width: 480px) {
       .container { padding: 0 1rem; }
       .image-grid { gap: 10px; padding: 0.5rem; }
+
+      /* --- Add this code for better mobile responsiveness --- */
+    @media (max-width: 640px) {
+      .category-grid {
+        justify-content: flex-start; /* Align cards to the start */
+        gap: 15px; /* Reduce space between cards */
+        padding: 1.5rem 1rem; /* Adjust horizontal padding */
+        /* Hides the scrollbar for a cleaner look on mobile */
+        scrollbar-width: none; /* For Firefox */
+      }
+      .category-grid::-webkit-scrollbar {
+        display: none; /* For Chrome, Safari, and Opera */
+      }
+
+      .tilt-card {
+        /* Make cards smaller on mobile */
+        width: clamp(110px, 25vw, 130px);
+        height: clamp(140px, 30vw, 160px);
+      }
+
+      .card-icon {
+        font-size: clamp(1.8rem, 4vw, 2.5rem); /* Slightly smaller icon */
+      }
+    }
     }
   `}</style>
 );
